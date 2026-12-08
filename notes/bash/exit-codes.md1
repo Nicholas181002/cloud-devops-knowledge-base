@@ -1,0 +1,97 @@
+# Bash Exit Codes
+
+## Purpose
+
+Determine whether a command or script
+completed successfully.
+
+## Common Exit Codes
+
+0 : Successful execution
+1 : General failure
+2 : Often incorrect usage
+126 : Command found but cannot execute
+127 : Command not found
+130 : Commonly interrupted using Ctrl+C
+137 : Commonly terminated by SIGKILL
+143 : Commonly terminated by SIGTERM
+
+Exit code meanings can vary by application.
+
+## Check Exit Status
+
+echo $?
+
+Example:
+
+ls /etc
+echo $?
+
+ls /nonexistent
+echo $?
+
+## Store Exit Status
+
+ls /etc
+status=$?
+
+echo "$status"
+
+## Exit Command
+
+exit 0
+exit 1
+
+Terminates the current script or shell
+with the specified exit status.
+
+## Return Command
+
+return 0
+return 1
+
+Exits a function with an exit status.
+
+## Conditional Example
+
+if ping -c 1 8.8.8.8; then
+    echo "Network reachable"
+else
+    echo "Network unreachable"
+fi
+
+## Logical Operators
+
+&& : Execute next command on success
+|| : Execute next command on failure
+
+sudo apt update && sudo apt upgrade
+
+mkdir test || echo "Directory creation failed"
+
+## Error Handling
+
+set -e : Exit on many unhandled failures
+set -u : Treat unset variables as errors
+set -o pipefail : Detect pipeline failures
+set -x : Display expanded commands
+
+Common script configuration:
+
+set -euo pipefail
+
+## Important Notes
+
+$? stores the most recent exit status.
+
+Check it immediately after the command.
+
+Exit code 0 normally indicates success.
+
+Non-zero exit codes indicate failure
+or another application-defined condition.
+
+set -e has exceptions and does not replace
+explicit error handling.
+
+Avoid using set -x around sensitive values.
