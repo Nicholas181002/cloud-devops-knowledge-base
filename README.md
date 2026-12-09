@@ -31,9 +31,9 @@ examples, technical concepts and troubleshooting notes.
 | [Python](python/) | Planned |
 | [SQL](sql/) | Planned |
 | [YAML](yaml/) | Planned |
-| [Docker](docker/) | Planned |
+| [Docker](docker/) | In Progress |
 | [Kubernetes](kubernetes/) | Planned |
-| [Microsoft Azure](azure/) | Planned |
+| [Microsoft Azure](azure/) | In Progress |
 | [AWS](aws/) | Planned |
 | [Terraform](terraform/) | Planned |
 | [Ansible](ansible/) | Planned |
